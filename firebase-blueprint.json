@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account, subscription tier, account status, and saved business/channel profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "pro", "business"] },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "generationsUsed": { "type": "integer" },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "businessCategory": { "type": "string", "maxLength": 120 },
+        "targetAudience": { "type": "string", "maxLength": 400 },
+        "country": { "type": "string", "maxLength": 80 },
+        "language": { "type": "string", "maxLength": 80 },
+        "channelDescription": { "type": "string", "maxLength": 1500 },
+        "productsOrServices": { "type": "string", "maxLength": 1000 },
+        "brandColors": { "type": "string", "maxLength": 120 },
+        "contentType": { "type": "string", "maxLength": 160 },
+        "marketingGoals": { "type": "string", "maxLength": 600 },
+        "youtubeChannelTitle": { "type": "string", "maxLength": 160 },
+        "youtubeChannelId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "status", "generationsUsed", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authorized administrator marker document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Saved user project combining scripts, SEO metadata, or campaign packages.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "toolId": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "in_progress", "ready", "archived"] },
+        "content": { "type": "string", "maxLength": 25000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "toolId", "category", "status", "content", "createdAt", "updatedAt"]
+    },
+    "GenerationRecord": {
+      "title": "GenerationRecord",
+      "description": "Immutable record of AI-generated text or image output.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolId": { "type": "string", "maxLength": 80 },
+        "toolName": { "type": "string", "maxLength": 120 },
+        "promptSummary": { "type": "string", "maxLength": 500 },
+        "outputText": { "type": "string", "maxLength": 25000 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "provider": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "toolId", "toolName", "promptSummary", "outputText", "provider", "createdAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Immutable audit log of content or thumbnail downloads.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "format": { "type": "string", "maxLength": 40 },
+        "sourceTool": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "format", "sourceTool", "createdAt"]
+    },
+    "ChannelItem": {
+      "title": "ChannelItem",
+      "description": "YouTube channel content planner, SEO item, calendar entry, and performance tracker.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "tags": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["idea", "scripted", "scheduled", "published"] },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "visibility": { "type": "string", "enum": ["public", "unlisted", "private"] },
+        "youtubeVideoId": { "type": "string", "maxLength": 64 },
+        "views": { "type": "integer" },
+        "ctr": { "type": "number" },
+        "watchTimeHours": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "description", "tags", "status", "visibility", "views", "ctr", "watchTimeHours", "createdAt", "updatedAt"]
+    },
+    "BusinessPromo": {
+      "title": "BusinessPromo",
+      "description": "Saved AI business marketing promotion campaign asset.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "maxLength": 160 },
+        "ctaType": { "type": "string", "maxLength": 60 },
+        "headline": { "type": "string", "maxLength": 200 },
+        "caption": { "type": "string", "maxLength": 3000 },
+        "productDescription": { "type": "string", "maxLength": 3000 },
+        "hashtags": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "ctaType", "headline", "caption", "productDescription", "hashtags", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Verified SaaS subscription payment record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "planId": { "type": "string", "enum": ["free", "pro", "business"] },
+        "amountCents": { "type": "integer" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "provider": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["succeeded", "pending", "refunded", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "userEmail", "planId", "amountCents", "currency", "provider", "status", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Admin-managed platform configuration for plans, AI tool states, website copy, and AI provider preferences.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 64 },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "payload", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, business info, and subscription state."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role marker documents."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User saved content projects."
+    },
+    "/generations/{genId}": {
+      "schema": { "$ref": "#/entities/GenerationRecord" },
+      "description": "User AI generation history."
+    },
+    "/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/DownloadRecord" },
+      "description": "User download audit history."
+    },
+    "/channelItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ChannelItem" },
+      "description": "Channel planner, calendar, and video metadata items."
+    },
+    "/businessPromos/{promoId}": {
+      "schema": { "$ref": "#/entities/BusinessPromo" },
+      "description": "Saved business promotion campaigns."
+    },
+    "/paymentRecords/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Subscription payment records."
+    },
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Platform-wide admin settings, tool toggles, plans, and CMS content."
+    }
+  }
+}

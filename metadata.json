@@ -1,0 +1,6 @@
+{
+  "name": "TubeBusiness AI Studio",
+  "description": "All-in-one AI YouTube business platform for scripts, titles, SEO, thumbnails, channel management, and marketing promotion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
